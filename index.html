@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medical Store</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#stock" data-t="skip"></a>
+<p class="demo-strip" id="demoStrip" hidden></p>
+
+<header class="bar">
+  <a class="brand" href="#top"><span class="cross" aria-hidden="true"></span><span data-shop="name"></span></a>
+  <nav aria-label="Sections">
+    <a href="#licence" data-t="navLicence"></a>
+    <a href="#stock" data-t="navStock"></a>
+    <a href="#prices" data-t="navPrices" class="price-only"></a>
+    <a href="#visit" data-t="navVisit"></a>
+  </nav>
+  <button class="lang" id="langBtn" type="button"></button>
+</header>
+
+<main id="top">
+  <section class="board">
+    <div class="wrap">
+      <h1 data-shop="name"></h1>
+      <p class="alt-name" data-shop="altName"></p>
+      <p class="where" data-shop="premises"></p>
+      <p class="hours" data-shop="hours"></p>
+      <div class="actions">
+        <a class="btn gold" data-link="tel" data-t="call"></a>
+        <a class="btn" data-link="wa" data-t="whatsapp" target="_blank" rel="noopener"></a>
+        <a class="btn" data-link="map" data-t="directions" target="_blank" rel="noopener"></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="records wrap" id="licence">
+    <article class="certificate">
+      <h2 data-t="licenceTitle"></h2>
+      <dl id="licenceList"></dl>
+    </article>
+    <article class="idcard">
+      <h2 data-t="pharmacistTitle"></h2>
+      <img id="phPhoto" alt="" width="120" height="150">
+      <p class="ph-name" id="phName"></p>
+      <dl>
+        <dt data-t="regNo"></dt><dd id="phReg"></dd>
+        <dt data-t="qualification"></dt><dd id="phQual"></dd>
+      </dl>
+    </article>
+  </section>
+
+  <section class="wrap block" id="stock">
+    <div class="block-head">
+      <h2 data-t="stockTitle"></h2>
+      <p class="updated" id="updated"></p>
+    </div>
+    <p class="lead" data-t="stockLead"></p>
+    <div class="tools">
+      <label class="search"><span class="sr" data-t="search"></span><input id="q" type="search" autocomplete="off"></label>
+      <div class="chips" role="group" id="chips">
+        <button type="button" data-f="all" aria-pressed="true" data-t="fAll"></button>
+        <button type="button" data-f="available" aria-pressed="false" data-t="fAvail"></button>
+        <button type="button" data-f="rx" aria-pressed="false" data-t="fRx"></button>
+        <button type="button" data-f="otc" aria-pressed="false" data-t="fOtc"></button>
+      </div>
+    </div>
+    <table class="register">
+      <thead><tr><th data-t="thMedicine"></th><th data-t="thForm"></th><th data-t="thMaker"></th><th data-t="thSupply"></th><th data-t="thStatus"></th></tr></thead>
+      <tbody id="stockRows"></tbody>
+    </table>
+    <p class="empty" id="empty" hidden data-t="empty"></p>
+  </section>
+
+  <section class="wrap block price-only" id="prices">
+    <div class="block-head"><h2 data-t="priceTitle"></h2><p class="updated" id="updated2"></p></div>
+    <p class="lead" data-t="priceLead"></p>
+    <label class="search"><span class="sr" data-t="search"></span><input id="pq" type="search" autocomplete="off"></label>
+    <table class="register prices">
+      <thead><tr><th data-t="thBrand"></th><th data-t="thGeneric"></th><th data-t="thMaker"></th><th>MRP</th><th>PTR</th><th>PTC</th></tr></thead>
+      <tbody id="priceRows"></tbody>
+    </table>
+    <p class="empty" id="pEmpty" hidden data-t="empty"></p>
+  </section>
+
+  <section class="notice">
+    <div class="wrap">
+      <h2 data-t="noticeTitle"></h2>
+      <ul>
+        <li data-t="n1"></li><li data-t="n2"></li><li data-t="n3"></li><li data-t="n4"></li><li data-t="n5"></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap block visit" id="visit">
+    <div>
+      <h2 data-t="visitTitle"></h2>
+      <p data-shop="premises"></p>
+      <p data-shop="hours"></p>
+      <p><a data-link="tel" data-shop="phone"></a><br><a data-link="mail" data-shop="email"></a></p>
+      <p class="small" data-t="complaint"></p>
+    </div>
+    <figure class="qr">
+      <div id="qr" role="img" aria-label="QR code"></div>
+      <figcaption><strong data-t="scan"></strong><span data-shop="url"></span><a href="counter-poster.html" id="posterLink" data-t="poster"></a></figcaption>
+    </figure>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p id="footLicence"></p>
+    <p data-t="privacy"></p>
+    <p id="demoSwitch" hidden></p>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="assets/js/qrcode.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

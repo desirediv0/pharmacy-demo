@@ -1,0 +1,94 @@
+:root{--board:#0f4c3a;--board-deep:#0a3629;--tint:#edf4f1;--ink:#14231e;--mute:#52655e;--gold:#f2b705;--red:#c4312b;--line:#cfdfd8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font:400 17px/1.55 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;color:var(--ink);background:#fff}
+h1,h2{font-family:Anek,Mukta,sans-serif;line-height:1.2;margin:0}
+h2{font-size:1.75rem;font-weight:700}
+a{color:var(--board)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{width:min(1080px,100% - 32px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;z-index:9;background:var(--gold);padding:8px 12px}
+.demo-strip{margin:0;padding:6px 16px;background:var(--gold);text-align:center;font-weight:600;font-size:.92rem}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:20px;padding:10px max(16px,(100% - 1080px)/2);background:#fff;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font:700 1.15rem/1.3 Anek,sans-serif;text-decoration:none;color:var(--ink);margin-right:auto}
+.cross{flex:none;width:28px;height:28px;background:var(--red);clip-path:polygon(33% 0,67% 0,67% 33%,100% 33%,100% 67%,67% 67%,67% 100%,33% 100%,33% 67%,0 67%,0 33%,33% 33%)}
+.bar nav{display:flex;gap:20px}.bar nav a{text-decoration:none;color:var(--ink);font-weight:600}
+.lang{font:600 .95rem Mukta,sans-serif;padding:5px 14px;border:1.5px solid var(--board);border-radius:4px;background:#fff;color:var(--board);cursor:pointer}
+
+/* painted shop signboard */
+.board{background:var(--board);color:#fff;padding:52px 0 112px;border-bottom:8px solid var(--gold);box-shadow:inset 0 0 0 10px var(--board),inset 0 0 0 12px rgba(242,183,5,.75)}
+.board h1{font-size:clamp(2.4rem,7.5vw,4.8rem);font-weight:800;color:var(--gold);text-wrap:balance}
+.alt-name{margin:6px 0 20px;font:600 clamp(1.3rem,3.5vw,2rem)/1.3 Anek,sans-serif}
+.where,.hours{margin:0;max-width:60ch}.hours{color:#c9e0d6}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{padding:10px 22px;border:2px solid #fff;border-radius:5px;color:#fff;font-weight:700;text-decoration:none}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+
+/* framed records, as hung on the shop wall */
+.records{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:24px;margin-top:-68px;align-items:stretch}
+.certificate,.idcard{background:#fff;box-shadow:0 14px 34px -18px rgba(10,54,41,.55)}
+.certificate{border:1px solid var(--board);outline:4px double var(--board);outline-offset:-10px;padding:30px 32px}
+.certificate dl{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px;margin:18px 0 0}
+dt{color:var(--mute);font-size:.9rem;line-height:1.35}dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.lic dd:not(.valid){font:700 1.3rem/1.35 Anek,sans-serif;color:var(--board)}
+.lic .valid{font-weight:400;font-size:.92rem}
+.certificate .wide{grid-column:1/-1;border-top:1px solid var(--line);padding-top:10px}
+.idcard{border:1px solid var(--line);border-top:10px solid var(--red);border-radius:10px;padding:22px 24px;text-align:center}
+.idcard h2{font-size:1.3rem}
+.idcard img{margin:16px auto 8px;display:block;object-fit:cover;border:3px solid var(--tint);border-radius:6px}
+.ph-name{font:700 1.4rem/1.3 Anek,sans-serif;margin:0 0 8px}
+.idcard dd{margin-bottom:8px}
+
+.block{padding-top:64px}
+.block-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 20px;border-bottom:3px solid var(--board);padding-bottom:8px}
+.updated{margin:0;font-weight:700;color:var(--board)}
+.lead{max-width:68ch;color:var(--mute)}
+.tools{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.search{flex:1 1 280px;display:block}
+.search input{width:100%;font:inherit;padding:10px 14px;border:1.5px solid #8aa89c;border-radius:5px;background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:600 .95rem Mukta,sans-serif;padding:7px 14px;border:1.5px solid var(--line);border-radius:30px;background:#fff;cursor:pointer;color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--board);border-color:var(--board);color:#fff}
+.register{width:100%;border-collapse:collapse;margin-top:18px}
+.register th{text-align:left;background:var(--tint);padding:9px 12px;font-size:.92rem}
+.register td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.med strong{display:block}.med span{display:block;color:var(--mute);font-size:.93rem;line-height:1.4}
+.rx{color:var(--red);font-weight:700}.otc{color:var(--mute)}
+.pill{display:inline-block;white-space:nowrap;padding:1px 10px;border-radius:3px;font-size:.9rem;font-weight:700}
+.in{background:#d9efe2;color:#0c5a34}.out{background:#f9e1df;color:#97221d}
+.register .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.prices input{width:auto}#pq{max-width:420px}
+.empty{padding:20px 0;color:var(--mute)}
+
+.notice{margin-top:64px;background:var(--tint);padding:40px 0}
+.notice ul{columns:2;column-gap:48px;padding-left:20px;margin-bottom:0}.notice li{break-inside:avoid;margin-bottom:8px}
+.visit{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;padding-bottom:56px}
+.visit>div{flex:1 1 320px;max-width:560px}.visit h2{margin-bottom:12px}.small{font-size:.93rem;color:var(--mute)}
+.qr{margin:0;text-align:center;width:220px}
+.qr svg{width:190px;height:190px;border:1px solid var(--line)}
+.qr figcaption>*{display:block;overflow-wrap:anywhere}
+footer{background:var(--board-deep);color:#d5e6df;padding:28px 0;font-size:.93rem}footer a{color:var(--gold)}
+
+@media (max-width:760px){
+  .bar{flex-wrap:wrap;gap:6px 14px}
+  .bar nav{order:3;width:100%;gap:18px;font-size:.95rem}
+  html{scroll-padding-top:110px}
+  .board{padding:36px 0 96px}
+  .records{grid-template-columns:1fr}
+  .certificate{padding:26px 22px}
+  .certificate dl{grid-template-columns:1fr}
+  .notice ul{columns:1}
+  .qr{margin-inline:auto}
+  .register thead{display:none}
+  .register,.register tbody,.register tr,.register td{display:block}
+  .register tr{position:relative;border-bottom:1px solid var(--line);padding:12px 0}
+  .register td{border:0;padding:1px 0}
+  .register td[data-l]::before{content:attr(data-l) ": ";color:var(--mute);font-size:.9rem}
+  .register .med{padding-right:110px;margin-bottom:4px}
+  .register .state{position:absolute;top:12px;right:0}
+  .prices .med{padding-right:0}
+}
+@media print{.bar,.actions,.tools,.search,#demoSwitch{display:none!important}}
